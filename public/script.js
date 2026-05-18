@@ -16,10 +16,12 @@ const CONFIG = {
         },
         'Anxiety': {
             emoji: '😰',
-            message: 'Your text shows signs of anxiety. Try some grounding techniques — slow breathing can help calm your mind right now.',
+            displayName: 'Anxiety & Stress',
+            message: 'Your text shows signs of anxiety or stress. Try some grounding techniques — slow breathing can help calm your mind right now.',
             showWarning: true,
             warningType: 'warning',
-            tips: ['Practice deep breathing (inhale 4s, hold 4s, exhale 4s)', 'Try mindfulness or grounding techniques (5-4-3-2-1 method)', 'Reduce caffeine and alcohol intake', 'Write down your worries to get them out of your head']
+            tips: ['Practice deep breathing (inhale 4s, hold 4s, exhale 4s)', 'Try mindfulness or grounding techniques (5-4-3-2-1 method)', 'Reduce caffeine and alcohol intake', 'Write down your worries to get them out of your head'],
+            note: "The stress class after cleaning was 159 rows only so it's very few to test or to train so i merged them together"
         },
         'Stress': {
             emoji: '😫',
@@ -113,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function wrapWordsForHover(text) {
         if (!text) return '';
         return text.split(' ').map(word => {
-            if (word.startsWith('<') || word.includes('href=')) return word; 
+            if (word.startsWith('<') || word.includes('href=')) return word;
             return `<span class="hover-word">${word}</span>`;
         }).join(' ');
     }
@@ -124,14 +126,14 @@ document.addEventListener('DOMContentLoaded', () => {
         chats.forEach((chat) => {
             const item = document.createElement('div');
             item.className = `history-item ${chat.id === currentChatId ? 'active' : ''}`;
-            
+
             const content = document.createElement('div');
             content.className = 'history-content';
             content.innerHTML = `
                 <h5>${chat.title}</h5>
-                <p>${chat.messages.length > 0 ? chat.messages[chat.messages.length-1].text : 'No messages yet...'}</p>
+                <p>${chat.messages.length > 0 ? chat.messages[chat.messages.length - 1].text : 'No messages yet...'}</p>
             `;
-            
+
             content.addEventListener('click', () => {
                 currentChatId = chat.id;
                 renderChatHistory();
@@ -142,14 +144,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const menuBtn = document.createElement('button');
             menuBtn.className = 'menu-btn';
             menuBtn.innerHTML = '⋮';
-            
+
             const dropdown = document.createElement('div');
             dropdown.className = 'menu-dropdown';
             dropdown.innerHTML = `
                 <button class="rename-opt">Rename</button>
                 <button class="delete-opt">Delete</button>
             `;
-            
+
             menuBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 document.querySelectorAll('.menu-dropdown').forEach(d => d.classList.remove('show'));
@@ -193,10 +195,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!chatWindow) return;
         const wrapper = document.createElement('div');
         wrapper.className = `message-wrapper ${role}`;
-        
+
         const msgDiv = document.createElement('div');
         msgDiv.className = 'message';
-        if(role === 'user') {
+        if (role === 'user') {
             msgDiv.innerHTML = wrapWordsForHover(htmlContent);
         } else {
             msgDiv.innerHTML = htmlContent;
@@ -239,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         chatInput.value = '';
         const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        
+
         const currentChat = chats.find(c => c.id === currentChatId);
         if (currentChat) {
             currentChat.messages.push({ role: 'user', text: text, htmlContent: text, time: timeStr });
@@ -247,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentChat.title = text.substring(0, 25) + (text.length > 25 ? '...' : '');
             }
         }
-        
+
         saveChats();
         renderChatHistory();
         appendMessageUI('user', text, timeStr);
@@ -262,12 +264,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!response.ok) throw new Error('API Error');
             const data = await response.json();
-            
+
             document.getElementById('typing-indicator')?.remove();
-            
+
             const { response: botText, label, confidence } = data;
             let htmlContent = `<div class="bot-text">${wrapWordsForHover(botText)}</div>`;
-            
+
             if (label && label !== 'Unknown') {
                 const confData = CONFIG.classes[label];
                 if (confData) {
@@ -278,9 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>${wrapWordsForHover(tip)}</span>
                         </div>
                     `).join('');
-                    
+
                     const labelClass = label.toLowerCase();
-                    
+                    const displayName = confData.displayName || label;
+
                     let distHtml = '';
                     if (data.probabilities) {
                         for (const [cls, prob] of Object.entries(data.probabilities)) {
@@ -300,9 +303,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Build the status message box — logic varies by state
                     const warningTypeStyles = {
                         'critical': 'background:#fff0f0; border-left:4px solid #e74c3c; color:#c0392b;',
-                        'danger':   'background:#fff4f0; border-left:4px solid #e67e22; color:#a04000;',
-                        'warning':  'background:#fffbf0; border-left:4px solid #f39c12; color:#856404;',
-                        'normal':   'background:#f0faf5; border-left:4px solid #27ae60; color:#1a6b3a;',
+                        'danger': 'background:#fff4f0; border-left:4px solid #e67e22; color:#a04000;',
+                        'warning': 'background:#fffbf0; border-left:4px solid #f39c12; color:#856404;',
+                        'normal': 'background:#f0faf5; border-left:4px solid #27ae60; color:#1a6b3a;',
                     };
                     const boxStyle = warningTypeStyles[confData.warningType] || warningTypeStyles['normal'];
                     const statusMessageHtml = confData.showWarning
@@ -315,10 +318,16 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <div class="emoji-circle">${confData.emoji}</div>
                                 <div class="diagnosis-info">
                                     <span class="diagnosis-badge">Diagnosis</span>
-                                    <h2 class="diagnosis-title color-${labelClass}">${label}</h2>
-                                    <span class="diagnosis-subtitle color-${labelClass}">${label}</span>
+                                    <h2 class="diagnosis-title color-${labelClass}">${displayName}</h2>
+                                    <span class="diagnosis-subtitle color-${labelClass}">${displayName}</span>
                                 </div>
                             </div>
+
+                            ${confData.note ? `
+                            <div class="merge-note" style="margin-top: 8px; font-size: 13px; line-height: 1.4; color: #a5b4fc; background: rgba(255,255,255,0.06); padding: 10px 12px; border-radius: 6px; border-left: 3px solid #6366f1; margin-bottom: 12px;">
+                                ℹ️ <strong>Note:</strong> ${confData.note}
+                            </div>
+                            ` : ''}
 
                             ${statusMessageHtml}
 
@@ -408,11 +417,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (avatarContainer && avatarUpload) {
         avatarContainer.addEventListener('click', () => avatarUpload.click());
-        avatarUpload.addEventListener('change', function() {
+        avatarUpload.addEventListener('change', function () {
             const file = this.files[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     const dataUrl = e.target.result;
                     localStorage.setItem('fahmak_user_avatar', dataUrl);
                     if (avatarImg) avatarImg.src = dataUrl;
@@ -429,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sendBtn) {
         sendBtn.addEventListener('click', sendMessage);
     }
-    
+
     if (chatInput && sendBtn) {
         chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
     }
@@ -459,7 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.addEventListener('click', () => {
             const currentChat = chats.find(c => c.id === currentChatId);
             if (!currentChat || currentChat.messages.length === 0) return alert('No messages to download.');
-            
+
             let textContent = `Chat Title: ${currentChat.title}\nDate: ${new Date().toLocaleDateString()}\n\n`;
             currentChat.messages.forEach(msg => {
                 textContent += `[${msg.time}] ${msg.role === 'user' ? 'You' : 'Fahmak'}:\n${msg.text}\n\n`;
