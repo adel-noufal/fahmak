@@ -1,0 +1,225 @@
+/* ============================================================
+   FAHMAK — animations.css  v2 (stronger, !important everywhere)
+   ============================================================ */
+
+/* ── SEND BUTTON — always pulsing glow ──────────────────── */
+.send-btn {
+    position: relative !important;
+    overflow: hidden !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    animation: sendPulse 2s infinite !important;
+}
+@keyframes sendPulse {
+    0%   { box-shadow: 0 0 0 0   rgba(110,201,154,0.6); }
+    70%  { box-shadow: 0 0 0 10px rgba(110,201,154,0);  }
+    100% { box-shadow: 0 0 0 0   rgba(110,201,154,0);   }
+}
+.send-btn:hover  { transform: scale(1.1)  !important; }
+.send-btn:active { transform: scale(0.92) !important; }
+.send-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background: rgba(255,255,255,0.3);
+    opacity: 0; transition: opacity 0.2s;
+}
+.send-btn:active::after { opacity: 1; }
+
+/* ── NEW CHAT BUTTON — shimmer always running ────────────── */
+.new-chat-btn {
+    position: relative !important;
+    overflow: hidden !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.new-chat-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 2.2s infinite;
+    pointer-events: none;
+}
+@keyframes shimmer {
+    0%   { left: -100%; }
+    100% { left: 200%;  }
+}
+.new-chat-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(110,201,154,0.4) !important;
+}
+
+/* ── INPUT FOCUS GLOW ────────────────────────────────────── */
+#chat-input {
+    transition: box-shadow 0.25s ease !important;
+}
+#chat-input:focus {
+    box-shadow: 0 0 0 3px rgba(110,201,154,0.3) !important;
+    outline: none !important;
+}
+
+/* ── CHIPS ───────────────────────────────────────────────── */
+.chip {
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.chip:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.13) !important;
+}
+.chip:active { transform: translateY(0) !important; }
+
+/* ── HISTORY ITEMS ───────────────────────────────────────── */
+.history-item {
+    transition: transform 0.2s ease, border-left 0.2s ease !important;
+    border-left: 3px solid transparent;
+}
+.history-item:hover {
+    transform: translateX(5px) !important;
+    border-left: 3px solid #6ec99a !important;
+}
+
+/* ── PROFILE AVATAR ──────────────────────────────────────── */
+.profile-avatar {
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+.profile-avatar:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 0 0 4px rgba(110,201,154,0.45) !important;
+}
+
+/* ── ICON BUTTONS ─────────────────────────────────────────── */
+.icon-btn {
+    transition: transform 0.2s ease !important;
+}
+.icon-btn:hover { transform: scale(1.2) rotate(8deg) !important; }
+
+/* ── TYPING DOTS ─────────────────────────────────────────── */
+.typing-indicator .dot {
+    animation: dotBounce 1.2s ease-in-out infinite !important;
+}
+.typing-indicator .dot:nth-child(2) { animation-delay: 0.15s !important; }
+.typing-indicator .dot:nth-child(3) { animation-delay: 0.30s !important; }
+@keyframes dotBounce {
+    0%,80%,100% { transform: translateY(0);    opacity: 0.4; }
+    40%         { transform: translateY(-8px); opacity: 1;   }
+}
+
+/* ── BACKGROUND SHAPES ───────────────────────────────────── */
+.shape-1 { animation: float1 8s  ease-in-out infinite !important; }
+.shape-2 { animation: float2 11s ease-in-out infinite !important; }
+.shape-3 { animation: float3 9s  ease-in-out infinite !important; }
+@keyframes float1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(20px,-30px) scale(1.05); }
+}
+@keyframes float2 {
+    0%,100% { transform: translate(0,0) rotate(0deg); }
+    50%     { transform: translate(-25px,20px) rotate(10deg); }
+}
+@keyframes float3 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%     { transform: translate(15px,15px) scale(1.08); }
+    66%     { transform: translate(-10px,-10px) scale(0.95); }
+}
+
+/* ── USER & BOT MESSAGES ─────────────────────────────────── */
+.message-wrapper.user {
+    animation: slideRight 0.35s cubic-bezier(0.25,0.46,0.45,0.94) both !important;
+}
+@keyframes slideRight {
+    from { opacity:0; transform:translateX(30px); }
+    to   { opacity:1; transform:translateX(0); }
+}
+.message-wrapper.bot {
+    animation: slideLeft 0.35s cubic-bezier(0.25,0.46,0.45,0.94) both !important;
+}
+@keyframes slideLeft {
+    from { opacity:0; transform:translateX(-30px); }
+    to   { opacity:1; transform:translateX(0); }
+}
+
+/* ── DIAGNOSIS CARD ─────────────────────────────────────────── */
+.diagnosis-card {
+    animation: cardIn 0.5s cubic-bezier(0.34,1.15,0.64,1) both !important;
+}
+@keyframes cardIn {
+    from { opacity:0; transform:scaleY(0.88) translateY(-8px); }
+    to   { opacity:1; transform:scaleY(1)    translateY(0); }
+}
+
+/* ── EMOJI ───────────────────────────────────────────────── */
+.emoji-circle {
+    display: inline-block;
+    animation: emojiBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.15s both !important;
+}
+@keyframes emojiBounce {
+    from { transform:scale(0) rotate(-20deg); }
+    to   { transform:scale(1) rotate(0deg); }
+}
+
+/* ── TIPS — stagger ──────────────────────────────────────── */
+.tip-item {
+    opacity: 0;
+    animation: tipIn 0.4s ease forwards !important;
+}
+.tip-item:nth-child(1) { animation-delay: 0.2s  !important; }
+.tip-item:nth-child(2) { animation-delay: 0.35s !important; }
+.tip-item:nth-child(3) { animation-delay: 0.5s  !important; }
+.tip-item:nth-child(4) { animation-delay: 0.65s !important; }
+@keyframes tipIn {
+    from { opacity:0; transform:translateX(-14px); }
+    to   { opacity:1; transform:translateX(0); }
+}
+
+/* ── PROGRESS BAR ────────────────────────────────────────── */
+.progress-bar-fill {
+    transition: width 1.2s cubic-bezier(0.25,0.46,0.45,0.94) !important;
+}
+
+/* ── DIAGNOSIS TEXT ──────────────────────────────────────── */
+.diagnosis-title {
+    animation: titleUp 0.4s ease 0.2s both !important;
+}
+.diagnosis-badge {
+    display: inline-block;
+    animation: badgePop 0.35s cubic-bezier(0.34,1.56,0.64,1) 0.05s both !important;
+}
+@keyframes titleUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+@keyframes badgePop {
+    from { opacity:0; transform:scale(0.5); }
+    to   { opacity:1; transform:scale(1); }
+}
+
+/* ── SIDEBAR + HEADER ────────────────────────────────────── */
+.sidebar {
+    animation: sidebarIn 0.45s ease both !important;
+}
+@keyframes sidebarIn {
+    from { opacity:0; transform:translateX(-20px); }
+    to   { opacity:1; transform:translateX(0); }
+}
+.chat-header {
+    animation: headerIn 0.4s ease 0.1s both !important;
+}
+@keyframes headerIn {
+    from { opacity:0; transform:translateY(-12px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── MODAL ───────────────────────────────────────────────── */
+.modal-content {
+    animation: modalIn 0.45s cubic-bezier(0.34,1.4,0.64,1) both !important;
+}
+@keyframes modalIn {
+    from { opacity:0; transform:translateY(-40px) scale(0.9); }
+    to   { opacity:1; transform:translateY(0)     scale(1); }
+}
+
+/* ── START BUTTON ────────────────────────────────────────── */
+#start-btn {
+    animation: sendPulse 2s infinite !important;
+    transition: transform 0.2s ease !important;
+}
+#start-btn:hover { transform: scale(1.05) !important; }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahmak</title>
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="animations.css?v=6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Animations -->
+    <div class="bg-animated-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Mouse trailing animation element -->
+    <div id="mouse-trail"></div>
+
+    <!-- Name Modal -->
+    <div class="modal-overlay" id="name-modal">
+        <div class="modal-content slide-in">
+            <h2>Welcome to Fahmak 👋</h2>
+            <p>Before we start, what should we call you?</p>
+            <input type="text" id="user-name-input" placeholder="Enter your name" autocomplete="off">
+            <button id="start-btn">Let's Begin</button>
+        </div>
+    </div>
+
+    <!-- Main App Layout -->
+    <div class="app-container" id="main-app" style="display: none;">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <!-- Logo image from assets -->
+                    <img src="logo.jpeg" alt="Fahmak" style="height: 45px; border-radius: 8px; margin-right: 10px;">
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar" id="avatar-container" title="Click to change photo">
+                    <img src="https://ui-avatars.com/api/?name=User&background=ebf4ff&color=3b82f6" alt="Avatar"
+                        id="user-avatar-img">
+                </div>
+                <input type="file" id="avatar-upload" accept="image/*" style="display:none;">
+
+                <h3 id="sidebar-name">Alex Johnson</h3>
+                <button class="edit-btn" id="edit-profile-btn" title="Edit Profile">✏️</button>
+            </div>
+
+            <button class="new-chat-btn" id="new-chat-btn">
+                <span>+</span> New Conversation
+            </button>
+
+            <div class="chat-history-section">
+                <h4>Chat History</h4>
+                <div id="history-list">
+                    <!-- History items injected by JS -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Top bar -->
+            <header class="chat-header">
+                <h2>Chatting with Fahmak</h2>
+                <div class="header-actions">
+                    <button class="icon-btn" title="Download Chat" id="download-chat-btn">📥</button>
+                    <button class="icon-btn" title="Clear Chat" id="clear-chat-btn">🗑️</button>
+                </div>
+            </header>
+
+            <!-- Chat window -->
+            <div class="chat-window" id="chat-window">
+                <!-- Messages will be appended here -->
+            </div>
+
+            <!-- Input area -->
+            <div class="input-container">
+                <div class="input-box">
+                    <input type="text" id="chat-input" placeholder="Type your message here..." autocomplete="off">
+                    <button id="send-btn" class="send-btn">
+                        <span>➔</span>
+                    </button>
+                </div>
+
+                <div class="quick-examples">
+                    <button class="chip">I feel so hopeless and empty</button>
+                    <button class="chip">Having a great day, feeling positive!</button>
+                    <button class="chip">My heart is racing and I can't stop worrying</button>
+                    <button class="chip">Work deadlines are crushing me</button>
+                </div>
+
+                <p class="footer-text">All conversations are private. Data stored on server only if user
+                    consents.<br><br><strong>Made by Adel Mohamed</strong></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js?v=4"></script>
+</body>
+
+</html>

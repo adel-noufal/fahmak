@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign In - Fahmak</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Sign In / Sign Up</h1>
+      <div class="tabs">
+        <button id="tab-signin" class="active">Sign In</button>
+        <button id="tab-signup">Sign Up</button>
+      </div>
+
+      <form id="signin-form">
+        <label>Username<input id="signin-username" required></label>
+        <label>Password<input id="signin-password" type="password" required></label>
+        <button type="submit">Sign In</button>
+      </form>
+
+      <form id="signup-form" style="display:none;">
+        <label>Username<input id="signup-username" required></label>
+        <label>Email<input id="signup-email" type="email"></label>
+        <label>Password<input id="signup-password" type="password" required></label>
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <div id="auth-msg" class="auth-msg"></div>
+      <p><a href="/">Back to chat</a></p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('tab-signin').addEventListener('click', ()=>{document.getElementById('signin-form').style.display='';document.getElementById('signup-form').style.display='none';document.getElementById('tab-signin').classList.add('active');document.getElementById('tab-signup').classList.remove('active');});
+    document.getElementById('tab-signup').addEventListener('click', ()=>{document.getElementById('signin-form').style.display='none';document.getElementById('signup-form').style.display='';document.getElementById('tab-signin').classList.remove('active');document.getElementById('tab-signup').classList.add('active');});
+
+    const signinForm = document.getElementById('signin-form');
+    const signupForm = document.getElementById('signup-form');
+    const msgEl = document.getElementById('auth-msg');
+
+    signinForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      msgEl.textContent='';
+      const username = document.getElementById('signin-username').value.trim();
+      const password = document.getElementById('signin-password').value;
+      try{
+        const res = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username,password})});
+        const data = await res.json();
+        if (res.ok && data.ok){
+          localStorage.setItem('fahmak_access_token', data.access_token);
+          localStorage.setItem('fahmak_user', JSON.stringify(data.user));
+          window.location.href = '/';
+        } else {
+          msgEl.textContent = data.error || 'Sign in failed';
+        }
+      }catch(err){msgEl.textContent='Network error';console.error(err)}
+    });
+
+    signupForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      msgEl.textContent='';
+      const username = document.getElementById('signup-username').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      try{
+        const res = await fetch('/api/signup', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username,email,password})});
+        const data = await res.json();
+        if (res.ok && data.ok){
+          localStorage.setItem('fahmak_access_token', data.access_token);
+          localStorage.setItem('fahmak_user', JSON.stringify(data.user));
+          window.location.href = '/';
+        } else {
+          msgEl.textContent = data.error || 'Signup failed';
+        }
+      }catch(err){msgEl.textContent='Network error';console.error(err)}
+    });
+  </script>
+</body>
+</html>
