@@ -151,6 +151,7 @@ python-3.10.13
 
 **Adel Mohamed Noufal**
 - GitHub: [@adel-noufal](https://github.com/adel-noufal)
+- linkedin: (https://www.linkedin.com/in/adel-noufal-3a9440348/)
 - School: Mobica International Applied Technology School
 
 ---
