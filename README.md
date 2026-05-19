@@ -1,121 +1,160 @@
-# AI Mental Health Monitor
+# 🧠 Fahmak — AI Mental Health Chatbot
 
-An AI-powered system designed to detect and monitor early signs of depression, anxiety, and stress through Natural Language Processing (NLP) and speech analysis.
+<div align="center">
 
-## Project Overview
+![Fahmak Logo](public/logo.jpeg)
 
-This application leverages artificial intelligence to identify subtle changes in a person's voice tone, speech patterns, and written text that may indicate deteriorating mental health. The system operates as a mobile or web-based application where users can record short daily voice notes and/or input text entries.
+**An AI-powered mental health support chatbot that analyzes your text and classifies your emotional state.**
 
-### Key Features
+[![Python](https://img.shields.io/badge/Python-3.10-blue?style=flat-square&logo=python)](https://python.org)
+[![Flask](https://img.shields.io/badge/Flask-2.x-black?style=flat-square&logo=flask)](https://flask.palletsprojects.com)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange?style=flat-square&logo=scikit-learn)](https://scikit-learn.org)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-- **Text Analysis**: Analyzes sentiment, linguistic markers, and patterns in user-written entries
-- **Speech Analysis**: Examines acoustic features (pitch, tone, speech rate) in voice recordings
-- **Mental Health Scoring**: Generates a daily "mental health wellness score" based on AI analysis
-- **Personalized Suggestions**: Provides tailored recommendations based on detected patterns
-- **Privacy-Focused**: Implements strict privacy and data security protocols
+</div>
 
-## Technology Stack
+---
 
-### NLP and Text Analysis
-- Hugging Face Transformers
-- spaCy
-- NLTK
+## 📌 About
 
-### Speech Analysis
-- librosa
-- pyAudioAnalysis
-- SoundFile
+**Fahmak** (فاهمك — meaning *"Understanding You"* in Arabic) is an AI mental health chatbot designed for students and young adults. It analyzes the user's text input and classifies their emotional/mental health state using a machine learning model trained on 27,000+ real statements.
 
-### Machine Learning
-- TensorFlow/PyTorch
-- LSTM Networks
-- Transformer-based classifiers
+The chatbot then provides empathetic responses, personalized tips, and a confidence breakdown — all in a clean, privacy-focused interface.
 
-### Deployment
-- Streamlit (Web Interface)
-- Flask (API Backend)
-- TensorFlow Lite (Mobile)
+---
 
-## Project Structure
+## ✨ Features
+
+- 🤖 **AI Mental Health Classification** — Detects Depression, Anxiety, Stress, Suicidal ideation, or Normal state
+- 💬 **Conversational AI** — Empathetic responses powered by Google Gemini
+- 📊 **Confidence Visualization** — Shows probability distribution across all classes
+- 💡 **Actionable Tips** — Personalized suggestions based on detected state
+- 🔐 **Privacy First** — All conversations are private; data stored only with user consent
+- 📱 **Responsive Design** — Works on desktop and mobile
+- 🌙 **Smooth Animations** — Polished UI with micro-interactions
+- 💾 **Chat History** — Save and revisit past conversations
+
+---
+
+## 🧪 ML Model
+
+| Property | Detail |
+|----------|--------|
+| **Dataset** | 27,640 labeled mental health statements |
+| **Classes** | Depression, Suicidal, Normal, Anxiety, Stress |
+| **Vectorization** | TF-IDF (unigrams + bigrams, 50k features) |
+| **Feature Scaling** | MaxAbsScaler (preserves sparsity) |
+| **Imbalance Handling** | SMOTE + `class_weight='balanced'` |
+| **Models Trained** | Logistic Regression, LinearSVC, MLP Neural Network |
+| **Best Accuracy** | ~89%+ |
+
+---
+
+## 🗂️ Project Structure
 
 ```
-ai-mental-health-monitor/
+fahmak/
+├── public/                  # Frontend (HTML, CSS, JS)
+│   ├── index.html
+│   ├── style.css
+│   ├── animations.css
+│   ├── script.js
+│   └── logo.jpeg
 ├── src/
-│   ├── frontend/           # User interface components
-│   ├── backend/
-│   │   ├── text_analysis/  # NLP and text processing modules
-│   │   ├── speech_analysis/ # Voice analysis modules
-│   │   └── models/         # ML model definitions and training
-│   └── data/               # Data storage (non-sensitive)
-├── requirements.txt        # Project dependencies
-└── README.md              # Project documentation
+│   └── backend/
+│       ├── app.py           # Flask backend
+│       ├── predict.py       # ML inference
+│       ├── best_model.pkl   # Trained model
+│       ├── tfidf_vectorizer.pkl
+│       ├── feature_scaler.pkl
+│       └── label_encoder.pkl
+├── data/                    # Dataset
+├── Procfile                 # For deployment
+├── runtime.txt              # Python version
+└── requirements.txt
 ```
 
-## Setup Instructions
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Python 3.9+
-- pip (Python package manager)
-- Virtual environment tool (recommended)
+- Python 3.10+
+- pip
 
 ### Installation
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/yourusername/ai-mental-health-monitor.git
-   cd ai-mental-health-monitor
-   ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/adel-noufal/fahmak.git
+cd fahmak
 
-2. Create and activate a virtual environment:
-   ```
-   python -m venv venv
-   # On Windows
-   venv\Scripts\activate
-   # On macOS/Linux
-   source venv/bin/activate
-   ```
+# 2. Create virtual environment
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # Mac/Linux
 
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+# 3. Install dependencies
+pip install -r requirements.txt
 
-4. Download required models:
-   ```
-   python -m spacy download en_core_web_md
-   ```
+# 4. Run the app
+python src/backend/app.py
+```
 
-### Running the Application
+Open your browser at **http://localhost:5000**
 
-1. Start the backend server:
-   ```
-   python src/backend/app.py
-   ```
+---
 
-2. Launch the frontend interface:
-   ```
-   streamlit run src/frontend/app.py
-   ```
+## ⚙️ Configuration
 
-## Privacy and Data Security
+Create a `.env` file in the root (optional):
 
-This application prioritizes user privacy and data security:
+```env
+GEMINI_API_KEY=your_google_gemini_api_key_here
+JWT_SECRET_KEY=your_secret_key_here
+```
 
-- All analysis is performed on-device when possible
-- Data is encrypted during storage and transmission
-- Users maintain full control over their data
-- No personal data is shared with third parties
+> Without a Gemini API key, the chatbot uses a built-in rule-based fallback.
 
-## Project Significance
+---
 
-This project combines artificial intelligence, psychology, and healthcare to provide an accessible, affordable, and non-invasive early warning system for mental health challenges. By enabling individuals to recognize warning signs before they escalate, the system can play a critical role in reducing untreated mental health conditions, particularly among adolescents and young adults.
+## 🌐 Deployment
 
-## License
+This project is configured for deployment on **Render** or **PythonAnywhere**.
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+**Procfile:**
+```
+web: python src/backend/app.py
+```
 
-## Acknowledgments
+**runtime.txt:**
+```
+python-3.10.13
+```
 
-- Mental health professionals who provided domain expertise
-- Open-source AI and ML libraries that made this project possible
-- Research papers on computational psychology and mental health monitoring
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | HTML5, CSS3, Vanilla JS |
+| **Backend** | Python, Flask |
+| **ML** | scikit-learn, NLTK, imbalanced-learn |
+| **AI Chat** | Google Gemini API |
+| **Database** | SQLite (via SQLAlchemy) |
+| **Auth** | JWT |
+
+---
+
+## 👤 Author
+
+**Adel Mohamed Noufal**
+- GitHub: [@adel-noufal](https://github.com/adel-noufal)
+- School: Mobica International Applied Technology School
+
+---
+
+## ⚠️ Disclaimer
+
+Fahmak is **not a substitute for professional mental health care**. If you or someone you know is in crisis, please contact a licensed mental health professional or a crisis helpline immediately.
